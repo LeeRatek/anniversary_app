@@ -15,6 +15,10 @@ App.audio = (function () {
   // ---------------------------------------------------------------
   function ensure() {
     if (!ctx) {
+      // 아이폰: 무음 모드에서도 소리가 나게 (지원하는 iOS에서만)
+      try {
+        if (navigator.audioSession) navigator.audioSession.type = 'playback';
+      } catch (e) {}
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
       ctx = new AC();

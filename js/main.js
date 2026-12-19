@@ -28,6 +28,8 @@
   function fit() {
     const scale = Math.min(window.innerWidth / BASE_W, window.innerHeight / BASE_H);
     $('#app').style.transform = `translate(-50%, -50%) scale(${scale})`;
+    // 폰처럼 작은 화면: 버튼·글씨를 키움 (style.css 의 body.is-small)
+    document.body.classList.toggle('is-small', scale < 0.6);
   }
 
   // ---------------------------------------------------------------
@@ -223,6 +225,8 @@
       .requestFullscreen()
       .then(() => {
         if (navigator.keyboard && navigator.keyboard.lock) navigator.keyboard.lock(['Escape']).catch(() => {});
+        // 폰(안드로이드)은 가로로 고정
+        if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {});
       })
       .catch(() => {});
   }
@@ -383,6 +387,21 @@
   }
 
   // ---------------------------------------------------------------
+  // 폰: 홈 화면 앱(PWA) + 세로 화면 안내
+  // ---------------------------------------------------------------
+  function setupPhone() {
+    // 인터넷 주소(GitHub Pages 등)로 열었을 때만: 홈 화면에 추가 + 인터넷 없이도 실행되게 저장
+    if (/^https?:$/.test(location.protocol)) {
+      const link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = 'manifest.webmanifest';
+      document.head.appendChild(link);
+      if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+    $('#rotate-hint-skip').addEventListener('click', () => document.body.classList.add('rotate-skipped'));
+  }
+
+  // ---------------------------------------------------------------
   // 시작
   // ---------------------------------------------------------------
   function start() {
@@ -391,6 +410,7 @@
     fit();
     window.addEventListener('resize', fit);
     decorate();
+    setupPhone();
     bindControls();
     App.dol.init();
     App.concert.init();

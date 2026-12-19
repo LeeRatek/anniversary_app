@@ -37,6 +37,13 @@ body {
   font-family: var(--font);
   font-synthesis: none; /* 주아체는 굵기가 하나라 가짜 굵게 처리를 끔 */
   word-break: keep-all; /* 한국어를 단어 단위로 줄바꿈 */
+  /* 폰: 두 번 탭 확대·길게 눌러 선택·탭 하이라이트 막기 */
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
   transition: background-color 0.8s;
 }
 
@@ -90,8 +97,9 @@ button {
   display: none !important;
 }
 
+/* fixed: 폰 브라우저가 줄이기 전 크기(1920px)를 페이지 폭으로 잡아 화면이 밀리는 것을 막음 */
 #app {
-  position: absolute;
+  position: fixed;
   z-index: 1;
   left: 50%;
   top: 50%;
@@ -145,8 +153,10 @@ button {
   cursor: pointer;
   transition: transform 0.1s, box-shadow 0.1s, opacity 0.2s;
 }
-.btn:hover {
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+  }
 }
 .btn:active {
   transform: translateY(6px);
@@ -186,9 +196,11 @@ button {
   color: rgba(255, 255, 255, 0.8);
   font-size: 28px;
 }
-.btn--quiet:hover {
-  background: rgba(255, 255, 255, 0.24);
-  color: #fff;
+@media (hover: hover) {
+  .btn--quiet:hover {
+    background: rgba(255, 255, 255, 0.24);
+    color: #fff;
+  }
 }
 .btn--quiet:active {
   transform: translateY(2px);
@@ -394,9 +406,11 @@ body[data-screen='ending'] .sound-toggle {
   cursor: pointer;
   transition: transform 0.2s, border-color 0.2s;
 }
-.char-card:hover:not(:disabled) {
-  transform: translateY(-12px) rotate(-1deg);
-  border-color: var(--c);
+@media (hover: hover) {
+  .char-card:hover:not(:disabled) {
+    transform: translateY(-12px) rotate(-1deg);
+    border-color: var(--c);
+  }
 }
 .char-card.is-done {
   cursor: default;
@@ -525,8 +539,10 @@ body[data-screen='ending'] .sound-toggle {
   height: 100%;
   overflow: visible;
 }
-.stone:hover:not(:disabled) .stone__shape {
-  transform: translateY(-8px) scale(1.05);
+@media (hover: hover) {
+  .stone:hover:not(:disabled) .stone__shape {
+    transform: translateY(-8px) scale(1.05);
+  }
 }
 
 /* 운명에 맡기기: 불빛이 지나가는 돌 */
@@ -785,7 +801,7 @@ body[data-screen='ending'] .sound-toggle {
 .modal {
   position: absolute;
   inset: 0;
-  z-index: 20;
+  z-index: 45; /* 소리 버튼(40)보다 위 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -903,8 +919,10 @@ body[data-screen='ending'] .sound-toggle {
   cursor: pointer;
   transition: transform 0.2s;
 }
-.result-card:hover {
-  transform: translateY(-8px);
+@media (hover: hover) {
+  .result-card:hover {
+    transform: translateY(-8px);
+  }
 }
 #screen-result.is-active .result-card {
   animation: pop 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.2s both;
@@ -1519,6 +1537,123 @@ body[data-screen='ending'] .sound-toggle {
   transform: none;
 }
 
+/* ---------------------------------------------------------------
+   폰
+   --------------------------------------------------------------- */
+/* 키보드가 없는 터치 기기에서는 키 안내 숨김 */
+@media (hover: none) and (pointer: coarse) {
+  .key-hint {
+    display: none;
+  }
+}
+
+/* 작은 화면(화면 배율 0.6 미만, js/main.js 의 fit): 손가락으로 누르기 좋게 버튼·글씨 키움 */
+body.is-small .btn {
+  padding: 28px 76px;
+  font-size: 48px;
+}
+body.is-small .btn--big {
+  padding: 34px 104px;
+  font-size: 60px;
+}
+body.is-small .btn--quiet {
+  padding: 32px 60px;
+  font-size: 52px;
+}
+body.is-small .sound-toggle {
+  width: 124px;
+  height: 124px;
+  font-size: 56px;
+}
+body.is-small .dol-hint {
+  font-size: 48px;
+}
+body.is-small .bubble {
+  font-size: 46px;
+}
+body.is-small .result-card__item b + span {
+  font-size: 36px;
+}
+body.is-small .result-card__more {
+  font-size: 32px;
+}
+body.is-small .modal__card {
+  width: 1720px;
+  max-height: 1050px;
+  padding: 40px 90px;
+  overflow-y: auto;
+}
+body.is-small .modal__close {
+  width: 96px;
+  height: 96px;
+  font-size: 44px;
+}
+body.is-small .meaning__icon .item-icon {
+  font-size: 120px;
+}
+body.is-small .meaning__who {
+  font-size: 38px;
+}
+body.is-small .meaning__body p {
+  font-size: 44px;
+}
+body.is-small .meaning__bonus {
+  font-size: 40px;
+}
+
+/* 폰을 세로로 들었을 때 안내 (화면 실제 크기 기준, 확대·축소 안 함) */
+.rotate-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 40%, #ffe7ef, var(--cream) 70%);
+  color: var(--ink);
+  text-align: center;
+}
+@media (orientation: portrait) and (pointer: coarse) {
+  .rotate-hint {
+    display: flex;
+  }
+}
+body.rotate-skipped .rotate-hint {
+  display: none;
+}
+.rotate-hint__phone {
+  width: 64px;
+  height: 108px;
+  margin-bottom: 20px;
+  border: 6px solid var(--ink);
+  border-radius: 16px;
+  background: linear-gradient(#fff 0 0) content-box, #ff7fa3;
+  padding: 10px 6px;
+  animation: turn-phone 2.4s ease-in-out infinite;
+}
+.rotate-hint__text {
+  margin: 0;
+  color: var(--pink-dark);
+  font-size: 28px;
+}
+.rotate-hint__sub {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 18px;
+}
+.rotate-hint__skip {
+  margin-top: 28px;
+  padding: 10px 18px;
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-decoration: underline;
+}
+
 /* 확인용 캡처 모드 (index.html?still) */
 .still *,
 .still *::before,
@@ -1602,4 +1737,9 @@ body[data-screen='ending'] .sound-toggle {
 }
 @keyframes drift {
   to { translate: 80px 0; }
+}
+@keyframes turn-phone {
+  0%, 25% { transform: rotate(0deg); }
+  55%, 85% { transform: rotate(-90deg); }
+  100% { transform: rotate(0deg); }
 }

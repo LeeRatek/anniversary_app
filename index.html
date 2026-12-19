@@ -3,12 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="미르와 승민이의 연애 100일 돌잡이와 서로를 위한 노래">
+  <meta name="theme-color" content="#ff7fa3">
+  <!-- 폰 홈 화면에 추가했을 때 아이콘·이름 (manifest 는 인터넷 주소로 열 때만 js/main.js 가 붙임) -->
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="100일 돌잔치">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>미르와 승민이의 100일 돌잔치</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <!-- 화면 비율이 16:9가 아닐 때 남는 바깥 여백을 장면 전환 때 함께 어둡게 -->
   <div id="letterbox-fade"></div>
+
+  <!-- 폰을 세로로 들었을 때: 가로로 돌려 달라는 안내 -->
+  <div class="rotate-hint" id="rotate-hint">
+    <div class="rotate-hint__phone" aria-hidden="true"></div>
+    <p class="rotate-hint__text">폰을 가로로 돌려 주세요</p>
+    <p class="rotate-hint__sub">가로로 보면 더 크게, 더 귀엽게 보여요</p>
+    <button type="button" class="rotate-hint__skip" id="rotate-hint-skip">세로로 계속 볼게요</button>
+  </div>
   <div id="app">
 
     <!-- 1. 타이틀 -->
