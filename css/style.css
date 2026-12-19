@@ -354,6 +354,12 @@ body[data-screen='ending'] .sound-toggle {
   text-shadow: 0 6px 0 #fff, 0 12px 0 rgba(0, 0, 0, 0.06);
 }
 
+.title-actions {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
 .key-hint {
   position: absolute;
   right: 48px;
@@ -887,6 +893,83 @@ body[data-screen='ending'] .sound-toggle {
 .modal__actions {
   margin-top: 36px;
   text-align: center;
+}
+
+/* ---------------------------------------------------------------
+   돌잡이 아이템 도감 (시작 화면의 [돌잡이 아이템 보기])
+   --------------------------------------------------------------- */
+.item-book {
+  z-index: 44; /* 의미 카드(45) 아래 */
+}
+.item-book__card {
+  --c: #ff7fa3;
+  --c-light: #ffe1e9;
+  width: 1560px;
+  padding: 44px 64px 52px;
+  text-align: center;
+}
+.item-book__title {
+  margin: 0;
+  color: var(--pink-dark);
+  font-size: 72px;
+  font-weight: normal;
+}
+.item-book__sub {
+  margin: 6px 0 40px;
+  color: var(--ink-soft);
+  font-size: 34px;
+}
+.item-book__grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px 24px;
+}
+.item-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 26px 14px 20px;
+  border: 5px solid #f3e6dc;
+  border-radius: 32px;
+  background: var(--cream);
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s;
+}
+@media (hover: hover) {
+  .item-tile:hover {
+    transform: translateY(-6px);
+    border-color: var(--pink);
+  }
+}
+.item-tile .item-icon {
+  font-size: 130px;
+}
+.item-tile__name {
+  color: var(--ink);
+  font-size: 44px;
+  font-weight: normal;
+}
+.item-tile__title {
+  display: flex;
+  align-items: center;
+  min-height: 2.6em;
+  color: var(--ink-soft);
+  font-size: 26px;
+  line-height: 1.3;
+}
+.item-tile__ours {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 4px 16px;
+  border-radius: 999px;
+  background: var(--pink);
+  color: #fff;
+  font-size: 22px;
+  white-space: nowrap;
 }
 
 /* ---------------------------------------------------------------
@@ -1599,6 +1682,28 @@ body.is-small .meaning__body p {
 }
 body.is-small .meaning__bonus {
   font-size: 40px;
+}
+
+body.is-small .item-book__card {
+  width: 1760px;
+  max-height: 1050px;
+  padding: 36px 56px 44px;
+  overflow-y: auto;
+}
+body.is-small .item-book__sub {
+  font-size: 40px;
+}
+body.is-small .item-tile .item-icon {
+  font-size: 120px;
+}
+body.is-small .item-tile__name {
+  font-size: 52px;
+}
+body.is-small .item-tile__title {
+  font-size: 34px;
+}
+body.is-small .item-tile__ours {
+  font-size: 28px;
 }
 
 /* 폰을 세로로 들었을 때 안내 (화면 실제 크기 기준, 확대·축소 안 함) */

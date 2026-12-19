@@ -36,7 +36,10 @@
         <span class="title__big">100일 돌잔치</span>
       </h1>
       <div class="title-chars" id="title-chars"></div>
-      <button type="button" class="btn btn--big" id="btn-start">시작하기</button>
+      <div class="title-actions">
+        <button type="button" class="btn btn--big" id="btn-start">시작하기</button>
+        <button type="button" class="btn btn--sub" id="btn-items">🎁 돌잡이 아이템 보기</button>
+      </div>
       <p class="key-hint">F 전체화면 · M 소리 켜기/끄기</p>
     </section>
 
@@ -133,6 +136,16 @@
       <p class="ending-sub">고마웠어, 그리고 잘 부탁해. 우리의 101일</p>
       <button type="button" class="btn btn--quiet" id="btn-restart">처음으로</button>
     </section>
+
+    <!-- 돌잡이 아이템 도감 (시작 화면) -->
+    <div class="modal item-book" id="item-book">
+      <div class="modal__card item-book__card" role="dialog" aria-modal="true" aria-labelledby="item-book-title">
+        <button type="button" class="modal__close" id="item-book-close" aria-label="닫기">✕</button>
+        <h3 class="item-book__title" id="item-book-title">돌잡이 아이템 10가지</h3>
+        <p class="item-book__sub">돌 속에 숨어 있는 아이템이에요. 눌러서 뜻을 볼 수 있어요.</p>
+        <div class="item-book__grid" id="item-book-grid"></div>
+      </div>
+    </div>
 
     <!-- 의미 카드 -->
     <div class="modal" id="meaning">

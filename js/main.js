@@ -45,6 +45,7 @@
     document.body.dataset.screen = id;
     currentScreen = id;
     closeMeaning();
+    closeItemBook();
     if (screens[id] && screens[id].enter) screens[id].enter(params);
   };
 
@@ -77,7 +78,9 @@
   App.showMeaning = function ({ charId, itemId, bonus, next }) {
     const item = App.items.get(itemId);
     $('#meaning-icon').innerHTML = App.items.icon(itemId);
-    $('#meaning-who').textContent = `${C.subject(charId)} 잡은 아이템`;
+    $('#meaning-who').textContent = charId
+      ? `${C.subject(charId)} 잡은 아이템`
+      : `돌잡이 아이템${item.ours ? ' · 미르와 승민이의 아이디어' : ''}`;
     $('#meaning-name').textContent = item.name;
     $('#meaning-title').textContent = `“${item.title}”`;
     $('#meaning-body').innerHTML = App.items
@@ -94,8 +97,8 @@
     }
 
     const card = $('#meaning .modal__card');
-    card.style.setProperty('--c', C.get(charId).color);
-    card.style.setProperty('--c-light', C.get(charId).light);
+    card.style.setProperty('--c', charId ? C.get(charId).color : '#FF7FA3');
+    card.style.setProperty('--c-light', charId ? C.get(charId).light : '#FFE1E9');
 
     meaningNext = next || null;
     const nextBtn = $('#meaning-next');
@@ -107,6 +110,38 @@
 
   function closeMeaning() {
     $('#meaning').classList.remove('is-open');
+  }
+
+  // ---------------------------------------------------------------
+  // 돌잡이 아이템 도감 (시작 화면): 어떤 아이템이 있고 무슨 뜻인지
+  // ---------------------------------------------------------------
+  function buildItemBook() {
+    const grid = $('#item-book-grid');
+    grid.innerHTML = App.items.list
+      .map(
+        (item) =>
+          `<button type="button" class="item-tile" data-item="${item.id}">` +
+          (item.ours ? '<span class="item-tile__ours">우리 아이디어 💕</span>' : '') +
+          App.items.icon(item.id) +
+          `<b class="item-tile__name">${item.name}</b>` +
+          `<span class="item-tile__title">${item.title}</span></button>`
+      )
+      .join('');
+    grid.addEventListener('click', (e) => {
+      const tile = e.target.closest('.item-tile');
+      if (!tile) return;
+      App.audio.play('click');
+      App.showMeaning({ itemId: tile.dataset.item, next: { label: '← 목록으로', onClick: closeMeaning } });
+    });
+  }
+
+  function openItemBook() {
+    App.audio.play('click');
+    $('#item-book').classList.add('is-open');
+  }
+
+  function closeItemBook() {
+    $('#item-book').classList.remove('is-open');
   }
 
   // ---------------------------------------------------------------
@@ -282,6 +317,15 @@
 
     $('#btn-sing').addEventListener('click', () => App.concert.begin());
 
+    $('#btn-items').addEventListener('click', openItemBook);
+    $('#item-book-close').addEventListener('click', () => {
+      App.audio.play('click');
+      closeItemBook();
+    });
+    $('#item-book').addEventListener('click', (e) => {
+      if (e.target.id === 'item-book') closeItemBook(); // 카드 바깥 클릭
+    });
+
     $('#meaning-close').addEventListener('click', () => {
       App.audio.play('click');
       closeMeaning();
@@ -307,7 +351,11 @@
         App.concert.next();
         return;
       }
-      if (e.code === 'Escape') closeMeaning();
+      // Esc: 의미 카드 → 아이템 도감 순서로 닫기
+      if (e.code === 'Escape') {
+        if ($('#meaning').classList.contains('is-open')) closeMeaning();
+        else closeItemBook();
+      }
       // M 키: 소리 켜기/끄기
       if (e.code === 'KeyM') toggleSound();
       // F 키: 전체화면 켜기/끄기
@@ -410,6 +458,7 @@
     fit();
     window.addEventListener('resize', fit);
     decorate();
+    buildItemBook();
     setupPhone();
     bindControls();
     App.dol.init();

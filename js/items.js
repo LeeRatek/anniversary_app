@@ -5,6 +5,7 @@ App.items = (function () {
   const list = [
     {
       id: 'thread',
+      ours: true, // 미르·승민 아이디어
       name: '실타래',
       title: '끊어지지 않는 인연',
       lines: [
@@ -15,6 +16,7 @@ App.items = (function () {
     },
     {
       id: 'photo',
+      ours: true, // 미르·승민 아이디어
       name: '사진',
       title: '함께 쌓아 갈 추억',
       lines: [
@@ -112,9 +114,9 @@ App.items = (function () {
     return byId[id];
   }
 
-  // 세부 의미 문장들 (뽑은 사람 이름을 넣어서)
+  // 세부 의미 문장들 (뽑은 사람 이름을 넣어서. 아무도 안 뽑았으면 "사람은")
   function meaningLines(itemId, charId) {
-    const who = App.characters.topic(charId);
+    const who = charId ? App.characters.topic(charId) : '사람은';
     return byId[itemId].lines.map((line) => line.replace('{who}', who));
   }
 
