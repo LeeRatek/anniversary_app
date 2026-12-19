@@ -52,6 +52,7 @@
     const layer = $('#transition');
     const text = $('#transition-text');
     layer.classList.add('is-on');
+    $('#letterbox-fade').classList.add('is-on');
     await wait(900);
     if (swap) swap();
     for (const line of lines) {
@@ -62,6 +63,7 @@
       await wait(800);
     }
     layer.classList.remove('is-on');
+    $('#letterbox-fade').classList.remove('is-on');
     await wait(900);
   };
 
@@ -230,11 +232,47 @@
     else enterFullscreen();
   }
 
+  // 화면 꺼짐 방지 (크롬·엣지). 창을 다시 보면 다시 요청
+  let wakeLock = null;
+  let wantAwake = false;
+  function keepAwake() {
+    wantAwake = true;
+    if (wakeLock || !('wakeLock' in navigator)) return;
+    navigator.wakeLock
+      .request('screen')
+      .then((lock) => {
+        wakeLock = lock;
+        lock.addEventListener('release', () => (wakeLock = null));
+      })
+      .catch(() => {});
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (wantAwake && document.visibilityState === 'visible') keepAwake();
+  });
+
+  // 마우스를 3초 동안 움직이지 않으면 커서 숨김 (노래할 때 화면이 깔끔하게)
+  let cursorTimer = null;
+  function wakeCursor() {
+    document.body.classList.remove('hide-cursor');
+    clearTimeout(cursorTimer);
+    cursorTimer = setTimeout(() => document.body.classList.add('hide-cursor'), 3000);
+  }
+  ['mousemove', 'mousedown', 'touchstart'].forEach((type) => document.addEventListener(type, wakeCursor, { passive: true }));
+
+  // 돌잔치 도중 실수로 창을 닫거나 새로고침하려 하면 한 번 물어봄
+  window.addEventListener('beforeunload', (e) => {
+    if (App.state.order.length > 0 && currentScreen !== 'ending' && currentScreen !== 'title') {
+      e.preventDefault();
+      e.returnValue = '';
+    }
+  });
+
   function bindControls() {
     $('#btn-start').addEventListener('click', () => {
       App.audio.play('click');
       App.audio.startBgm();
       enterFullscreen(); // 시작하면 바로 전체화면 (F 키로 끄고 켤 수 있음)
+      keepAwake(); // 잔치 동안 화면이 꺼지지 않게
       App.go('select');
     });
 
@@ -259,8 +297,8 @@
     $('#btn-sound').addEventListener('click', toggleSound);
 
     document.addEventListener('keydown', (e) => {
-      // 가창 무대: 스페이스바 또는 → 키로 다음
-      if (currentScreen === 'stage' && (e.code === 'Space' || e.code === 'ArrowRight')) {
+      // 가창 무대: 스페이스바, → 키, 발표용 리모컨(PageDown)으로 다음
+      if (currentScreen === 'stage' && ['Space', 'ArrowRight', 'PageDown'].includes(e.code)) {
         e.preventDefault();
         App.concert.next();
         return;

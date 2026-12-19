@@ -36,15 +36,49 @@ body {
   color: var(--ink);
   font-family: var(--font);
   font-synthesis: none; /* 주아체는 굵기가 하나라 가짜 굵게 처리를 끔 */
+  word-break: keep-all; /* 한국어를 단어 단위로 줄바꿈 */
   transition: background-color 0.8s;
 }
 
-/* 화면 비율이 16:9가 아닐 때 남는 여백 색 */
+/* 화면 비율이 16:9가 아닐 때 남는 여백 색: 장면의 위·아래 끝 색과 맞춤 */
+/* (16:9보다 세로가 긴 화면: 위·아래 여백) */
+body[data-screen='dol'] {
+  background: linear-gradient(var(--cream), #ffeee2);
+}
 body[data-screen='stage'] {
-  background: var(--navy);
+  background: linear-gradient(#7d0f24 50%, #05061a 50%);
 }
 body[data-screen='ending'] {
-  background: #8e7cc3;
+  background: linear-gradient(#6f5bb5 50%, #9a78cc 50%);
+}
+/* (16:9보다 가로가 긴 화면: 양옆 여백 = 장면 양끝 색) */
+@media (min-aspect-ratio: 16/9) {
+  body[data-screen='stage'] {
+    background: linear-gradient(#9c1535 0%, #8a1230 80%, #05061a 92%);
+  }
+  body[data-screen='ending'] {
+    background: linear-gradient(#6f5bb5 0%, #b787d6 32%, #ff9fb6 58%, #c6a0e0 62%, #c6a0e0 70%, #9a78cc 70%);
+  }
+}
+
+/* 장면이 어두워질 때 바깥 여백도 함께 어두워짐 */
+#letterbox-fade {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+#letterbox-fade.is-on {
+  opacity: 1;
+}
+
+/* 마우스를 가만히 두면 커서 숨김 */
+body.hide-cursor,
+body.hide-cursor * {
+  cursor: none !important;
 }
 
 button {
@@ -58,6 +92,7 @@ button {
 
 #app {
   position: absolute;
+  z-index: 1;
   left: 50%;
   top: 50%;
   width: 1920px;
@@ -916,9 +951,11 @@ body[data-screen='ending'] .sound-toggle {
   font-size: 48px;
   font-weight: normal;
 }
-.result-card__item span {
+.result-card__item b + span {
+  display: block;
   color: var(--ink-soft);
   font-size: 30px;
+  line-height: 1.3;
 }
 .result-card__more {
   color: var(--ink-soft);
