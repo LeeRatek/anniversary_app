@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>미르와 승민이의 100일 돌잔치</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- 1. 타이틀 -->
+    <section class="screen" id="screen-title" data-bunting>
+      <div class="title-deco" id="title-deco" aria-hidden="true"></div>
+      <h1 class="title">
+        <span class="title__small">미르와 승민이의</span>
+        <span class="title__big">100일 돌잔치</span>
+      </h1>
+      <div class="title-chars" id="title-chars"></div>
+      <button type="button" class="btn btn--big" id="btn-start">시작하기</button>
+      <p class="key-hint">F 전체화면 · M 소리 켜기/끄기</p>
+    </section>
+
+    <!-- 2. 캐릭터 고르기 -->
+    <section class="screen" id="screen-select" data-bunting>
+      <h2 class="screen-heading" id="select-title">누가 먼저 돌잡이를 할까요?</h2>
+      <div class="select-cards" id="select-cards"></div>
+    </section>
+
+    <!-- 3. 돌잡이 -->
+    <section class="screen" id="screen-dol" data-bunting>
+      <h2 class="screen-heading" id="dol-title"></h2>
+      <p class="dol-hint" id="dol-hint"></p>
+
+      <div class="dol-table">
+        <div class="stones" id="stones"></div>
+      </div>
+
+      <button type="button" class="btn btn--sub" id="btn-fate">🎲 운명에 맡기기</button>
+
+      <!-- 아이템 등장: 빛줄기 + 아이템 + 이름 -->
+      <div class="reveal hidden" id="dol-reveal">
+        <div class="reveal__rays" aria-hidden="true"><div class="reveal__rays-spin"></div></div>
+        <div class="reveal__icon" id="reveal-icon"></div>
+        <div class="reveal__text">
+          <div class="reveal__name" id="reveal-name"></div>
+          <div class="reveal__title" id="reveal-title"></div>
+          <div class="reveal__bonus hidden" id="reveal-bonus">✨ 천생연분 보너스! 두 사람이 같은 아이템을 잡았어요 ✨</div>
+          <div class="reveal__actions">
+            <button type="button" class="btn" id="btn-meaning">의미 보기</button>
+            <button type="button" class="btn btn--sub hidden" id="btn-dol-next"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 가운데로 날아온 큰 돌, 파편, 반짝이 -->
+      <div class="crack-stage" id="crack-stage" aria-hidden="true"></div>
+
+      <div class="dol-player" id="dol-player">
+        <div class="dol-character" id="dol-character"></div>
+        <div class="bubble" id="dol-bubble"></div>
+      </div>
+    </section>
+
+    <!-- 4. 돌잡이 결과 -->
+    <section class="screen" id="screen-result" data-bunting>
+      <h2 class="screen-heading">돌잡이 결과</h2>
+      <div class="result-cards" id="result-cards"></div>
+      <div class="result-bonus hidden" id="result-bonus">✨ 천생연분 보너스! 두 사람이 똑같은 아이템을 잡았어요 ✨</div>
+      <div class="result-message" id="result-message"></div>
+      <button type="button" class="btn btn--big" id="btn-sing">🎤 서로를 위한 가창의 시간</button>
+    </section>
+
+    <!-- 5·6. 가창 무대 (미르 → 승민) -->
+    <section class="screen" id="screen-stage">
+      <div class="stage-sky" id="stage-stars" aria-hidden="true"></div>
+      <div class="stage-lights" aria-hidden="true">
+        <span class="spotlight spotlight--left"></span>
+        <span class="spotlight spotlight--right"></span>
+      </div>
+      <div class="stage-neon" id="stage-neon" aria-hidden="true"></div>
+      <div class="stage-banner" id="stage-banner"></div>
+      <div class="stage-floor" aria-hidden="true"></div>
+      <div class="stage-edge" aria-hidden="true"></div>
+      <div class="stage-singer" id="stage-singer"></div>
+      <div class="stage-floaties" id="stage-floaties" aria-hidden="true"></div>
+
+      <!-- 커튼: 무대 사이에 닫혔다 열림 -->
+      <div class="curtain curtain--left" aria-hidden="true"></div>
+      <div class="curtain curtain--right" aria-hidden="true"></div>
+      <div class="curtain-sign" id="curtain-sign">
+        <small id="curtain-sign-order"></small>
+        <b id="curtain-sign-name"></b>
+      </div>
+      <div class="stage-valance" id="stage-valance" aria-hidden="true"></div>
+
+      <!-- 관객석: 머리 실루엣 + 하트 응원봉 -->
+      <div class="stage-crowd" id="stage-crowd" aria-hidden="true"></div>
+      <button type="button" class="btn btn--quiet" id="btn-stage-next"></button>
+    </section>
+
+    <!-- 7. 엔딩 -->
+    <section class="screen" id="screen-ending">
+      <div class="ending-sun" aria-hidden="true"></div>
+      <div class="ending-clouds" aria-hidden="true">
+        <span class="ending-cloud" style="left: 180px; top: 150px"></span>
+        <span class="ending-cloud" style="left: 1420px; top: 110px"></span>
+        <span class="ending-cloud" style="left: 760px; top: 60px; transform: scale(0.7)"></span>
+      </div>
+      <div class="ending-hills" id="ending-hills" aria-hidden="true"></div>
+      <div class="ending-hearts" id="ending-hearts" aria-hidden="true"></div>
+      <div class="ending-pair" id="ending-chars"></div>
+      <h2 class="ending-title">안녕, 우리의 100일</h2>
+      <p class="ending-sub">고마웠어, 그리고 잘 부탁해. 우리의 101일</p>
+      <button type="button" class="btn btn--quiet" id="btn-restart">처음으로</button>
+    </section>
+
+    <!-- 의미 카드 -->
+    <div class="modal" id="meaning">
+      <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="meaning-name">
+        <button type="button" class="modal__close" id="meaning-close" aria-label="닫기">✕</button>
+        <div class="meaning__head">
+          <div class="meaning__icon" id="meaning-icon"></div>
+          <div>
+            <div class="meaning__who" id="meaning-who"></div>
+            <h3 class="meaning__name" id="meaning-name"></h3>
+            <p class="meaning__title" id="meaning-title"></p>
+          </div>
+        </div>
+        <div class="meaning__body" id="meaning-body"></div>
+        <div class="meaning__bonus hidden" id="meaning-bonus"></div>
+        <div class="modal__actions">
+          <button type="button" class="btn" id="meaning-next"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 화면 넘김 (어두워짐 + 문구) -->
+    <div class="transition" id="transition">
+      <div class="transition__text" id="transition-text"></div>
+    </div>
+
+    <!-- 소리 켜기/끄기 -->
+    <button type="button" class="sound-toggle" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+  </div>
+
+  <script src="js/util.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/characters.js"></script>
+  <script src="js/items.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/dol.js"></script>
+  <script src="js/concert.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
